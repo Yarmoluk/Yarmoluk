@@ -1,10 +1,10 @@
 ### Daniel Yarmoluk
 
 **Forward-deployed / applied AI engineer and solutions architect, Minneapolis, MN.**
-I build a light knowledge layer for AI agents that creates process context mapping via MCP:
-Compact (Compressed) Knowledge Graphs (CKGs), context graphs as architecture, with typed, declared edges. Source-cited graphs carry a source URL
-and SHA-256 hash for their nodes. The model handles language; the graph
-handles facts. The graph doesn't guess, it traverses. Patent pending.
+I build Compressed Knowledge Graphs (CKGs): verifiable context for AI agents, served over MCP.
+Small, typed, source-cited graphs that route an agent to the right evidence. Source-cited graphs carry
+a source URL and SHA-256 hash for their nodes. The model handles language; the graph handles facts.
+Patent pending.
 
 [LinkedIn](https://www.linkedin.com/in/danyarmoluk) · [Book a call](https://cal.com/daniel-yarmoluk-sjmnub) · [daniel.yarmoluk@gmail.com](mailto:daniel.yarmoluk@gmail.com) · [Hugging Face](https://huggingface.co/danyarm)
 
@@ -18,7 +18,7 @@ Everything below resolves today.
 - **[ckg-nvidia-ai](https://pypi.org/project/ckg-nvidia-ai/)** - the NVIDIA AI developer stack as 20 graphs (1,006 nodes), served over MCP. Live demo: [Hugging Face Space](https://huggingface.co/spaces/danyarm/ckg-nvidia-nemoclaw).
 - **[glp1-pa-copilot](https://yarmoluk.github.io/glp1-pa-copilot/)** ([source](https://github.com/Yarmoluk/glp1-pa-copilot)) - healthcare prior-authorization draft gate on synthetic data. The model cannot add a fact: it verbalizes what the policy graph returns, a named reviewer accepts or edits, and every action lands in an append-only audit log.
 - **[ckg-strands-showcase](https://github.com/Yarmoluk/ckg-strands-showcase)** - CKG with Strands Agents: a one-model-call cap and a 55-test suite. The repo is an overview with reported results; the implementation is private.
-- **CKG library** - 388 domain graphs, 76,466 nodes and 117,396 edges, counted from the graph files on 2026-11-30. Access is by key.
+- **CKG library** - 387 domain graphs, 41,862 nodes and 63,334 edges, counted from the graph files on 2026-11-30, excluding a merged index of the other graphs. Access is by key.
 - Six production MCP services (design, auth, license gating, metering, telemetry, operations) and 80+ Claude Code skills, some public in [skills-1](https://github.com/Yarmoluk/skills-1).
 
 Try an agent card that states its own economics, including when not to call it:
@@ -35,15 +35,18 @@ I treat evaluation as the product. Frozen corpora, SHA-256 manifests, paired run
 I publish null results and limits: a LongMemEval-V2 run reported as the tie it was, graph-relative
 scores labeled as graph-relative, and a correction to my own earlier cost figures.
 
-The one benchmark I quote, from one locked run (v0.6.2), 44 hand-curated domains, 7,758 queries:
+Benchmark, one locked run (v0.6.2), 44 hand-curated domains, 7,758 queries:
 
 | | CKG | RAG | GraphRAG |
 |:--|--:|--:|--:|
 | macro-F1 | 0.471 | 0.123 | 0.120 |
 | tokens per query | 269 | 2,982 | - |
 
-That is nearly 4x RAG on structural queries. The 11x token reduction comes from the same run, not an
-independent result. At 5 hops, CKG F1 is 0.772 against 0.170 for RAG. Dataset:
+Read it with its limits: the queries, the answers and the graphs come from the same curated files, and
+the RAG baseline is a simple one (MiniLM embeddings, 512-token chunks, top 5, no reranker, no hybrid
+search). It measures structural lookup, not open question answering. On a separate 40-question test
+over the PostgreSQL 19 release notes (2026-11-22, one run), retrieval answered 39 to 40 and the best
+CKG setup 34. Dataset:
 [huggingface.co/datasets/danyarm/ckg-benchmark](https://huggingface.co/datasets/danyarm/ckg-benchmark).
 
 ---

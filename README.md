@@ -1,8 +1,8 @@
 ### Daniel Yarmoluk
 
 **Forward-deployed / applied AI engineer and solutions architect, Minneapolis, MN.**
-I build the lightweight agent context layer: Compact (Compressed) Knowledge Graphs (CKGs),
-context graphs as architecture, with typed, declared edges. Source-cited graphs carry a source URL
+I build a light knowledge layer for AI agents that creates process context mapping via MCP:
+Compact (Compressed) Knowledge Graphs (CKGs), context graphs as architecture, with typed, declared edges. Source-cited graphs carry a source URL
 and SHA-256 hash for their nodes. The model handles language; the graph
 handles facts. The graph doesn't guess, it traverses. Patent pending.
 
@@ -18,7 +18,7 @@ Everything below resolves today.
 - **[ckg-nvidia-ai](https://pypi.org/project/ckg-nvidia-ai/)** - the NVIDIA AI developer stack as 20 graphs (1,006 nodes), served over MCP. Live demo: [Hugging Face Space](https://huggingface.co/spaces/danyarm/ckg-nvidia-nemoclaw).
 - **[glp1-pa-copilot](https://yarmoluk.github.io/glp1-pa-copilot/)** ([source](https://github.com/Yarmoluk/glp1-pa-copilot)) - healthcare prior-authorization draft gate on synthetic data. The model cannot add a fact: it verbalizes what the policy graph returns, a named reviewer accepts or edits, and every action lands in an append-only audit log.
 - **[ckg-strands-showcase](https://github.com/Yarmoluk/ckg-strands-showcase)** - CKG with Strands Agents: a one-model-call cap and a 55-test suite. The repo is an overview with reported results; the implementation is private.
-- **CKG library** - 388 domain graphs, 76,466 nodes and 117,396 edges, counted from the graph files on 2026-11-30. Access is by key today; a public MCP server is forthcoming.
+- **CKG library** - 388 domain graphs, 76,466 nodes and 117,396 edges, counted from the graph files on 2026-11-30. Access is by key.
 - Six production MCP services (design, auth, license gating, metering, telemetry, operations) and 80+ Claude Code skills, some public in [skills-1](https://github.com/Yarmoluk/skills-1).
 
 Try an agent card that states its own economics, including when not to call it:

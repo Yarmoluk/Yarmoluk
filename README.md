@@ -1,11 +1,12 @@
 ### Daniel Yarmoluk
 
 **Forward-deployed / applied AI engineer and solutions architect, Minneapolis, MN.**
-I build the knowledge layer for AI agents: Compressed Knowledge Graphs (CKGs) with typed, declared
-edges and a source URL plus SHA-256 hash on every node. The model handles language; the graph
+I build the lightweight agent context layer: Compact (Compressed) Knowledge Graphs (CKGs),
+context graphs as architecture, with typed, declared edges. Source-cited graphs carry a source URL
+and SHA-256 hash for their nodes. The model handles language; the graph
 handles facts. The graph doesn't guess, it traverses. Patent pending.
 
-[LinkedIn](https://www.linkedin.com/in/danyarmoluk) · [Book a call](https://cal.com/daniel-yarmoluk-sjmnub) · [daniel.yarmoluk@gmail.com](mailto:daniel.yarmoluk@gmail.com) · [graphifymd.com](https://graphifymd.com) · [Hugging Face](https://huggingface.co/danyarm)
+[LinkedIn](https://www.linkedin.com/in/danyarmoluk) · [Book a call](https://cal.com/daniel-yarmoluk-sjmnub) · [daniel.yarmoluk@gmail.com](mailto:daniel.yarmoluk@gmail.com) · [Hugging Face](https://huggingface.co/danyarm)
 
 ---
 
@@ -17,7 +18,7 @@ Everything below resolves today.
 - **[ckg-nvidia-ai](https://pypi.org/project/ckg-nvidia-ai/)** - the NVIDIA AI developer stack as 20 graphs (1,006 nodes), served over MCP. Live demo: [Hugging Face Space](https://huggingface.co/spaces/danyarm/ckg-nvidia-nemoclaw).
 - **[glp1-pa-copilot](https://yarmoluk.github.io/glp1-pa-copilot/)** ([source](https://github.com/Yarmoluk/glp1-pa-copilot)) - healthcare prior-authorization draft gate on synthetic data. The model cannot add a fact: it verbalizes what the policy graph returns, a named reviewer accepts or edits, and every action lands in an append-only audit log.
 - **[ckg-strands-showcase](https://github.com/Yarmoluk/ckg-strands-showcase)** - CKG with Strands Agents: a one-model-call cap and a 55-test suite. The repo is an overview with reported results; the implementation is private.
-- **Hosted MCP endpoint** at `https://www.graphifymd.com/api/mcp` (list_domains, query_ckg, get_prerequisites, search_concepts, query_intersect), plus a free library of graphs you can download as Markdown at [graphifymd.com](https://graphifymd.com/#/library). The served library is 317 domain graphs (284 free, 33 Pro), 57,705 nodes, counted from the served files on 2026-10-06.
+- **CKG library** - 388 domain graphs, 76,466 nodes and 117,396 edges, counted from the graph files on 2026-11-30. Access is by key today; a public MCP server is forthcoming.
 - Six production MCP services (design, auth, license gating, metering, telemetry, operations) and 80+ Claude Code skills, some public in [skills-1](https://github.com/Yarmoluk/skills-1).
 
 Try an agent card that states its own economics, including when not to call it:

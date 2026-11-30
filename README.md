@@ -2,7 +2,7 @@
 
 **Forward-deployed / applied AI engineer and solutions architect, Minneapolis, MN.**
 I build Compressed Knowledge Graphs (CKGs): verifiable context for AI agents, served over MCP.
-Small, typed, source-cited graphs that route an agent to the right evidence. Source-cited graphs carry
+Small, typed graphs an agent traverses, with quoted facts in many of them. Source-cited graphs carry
 a source URL and SHA-256 hash for their nodes. The model handles language; the graph handles facts.
 Patent pending.
 
@@ -46,7 +46,8 @@ Read it with its limits: the queries, the answers and the graphs come from the s
 the RAG baseline is a simple one (MiniLM embeddings, 512-token chunks, top 5, no reranker, no hybrid
 search). It measures structural lookup, not open question answering. On a separate 40-question test
 over the PostgreSQL 19 release notes (2026-11-22, one run), retrieval answered 39 to 40 and the best
-CKG setup 34. Dataset:
+CKG setup 34. On a 10-task page-routing test (2026-11-30, two runs), question-only graph routing covered 42
+of 50 facts; an earlier run of keyword and embedding search covered 46 to 48, with more tokens. Dataset:
 [huggingface.co/datasets/danyarm/ckg-benchmark](https://huggingface.co/datasets/danyarm/ckg-benchmark).
 
 ---
